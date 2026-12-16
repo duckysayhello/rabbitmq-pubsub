@@ -238,18 +238,6 @@ TKB và Thống kê cũng chống trùng như vậy. Email chống trùng trong 
 
 ---
 
-## Thêm: message hỏng (dead-letter)
-
-```powershell
-python publisher_dang_ky.py --bad
-```
-
-Subscriber không đọc được message nên `nack(requeue=False)`. RabbitMQ chuyển message sang exchange `dang-ky.dlx` → queue `q.dead-letter` để xem sau, không làm subscriber kẹt vòng lặp (poison message).
-
-![Thêm – message hỏng vào q.dead-letter](screenshots/them-dead-letter.png)
-
-> Nếu trước đó đã tạo queue cùng tên mà không có tham số dead-letter, RabbitMQ sẽ báo lỗi `PRECONDITION_FAILED`. Hãy xóa queue đó trên Web UI (hoặc `docker compose down -v`) rồi chạy lại.
-
 ## Dọn dẹp
 
 ```powershell
