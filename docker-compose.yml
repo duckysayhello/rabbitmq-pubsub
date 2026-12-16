@@ -1,0 +1,8 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbit
+    hostname: rabbit
+    ports:
+      - "5672:5672"           # AMQP
+      - "15672:15672"         # Web UI: http://localhost:15672 (guest / guest)
